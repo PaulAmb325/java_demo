@@ -1,7 +1,7 @@
 package fr.meetcheck.java_demo.repository;
 
-import fr.meetcheck.java_demo.entity.Category;
-import fr.meetcheck.java_demo.entity.Todo;
+import fr.meetcheck.java_demo.entity.CategoryEntity;
+import fr.meetcheck.java_demo.entity.TodoEntity;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
@@ -21,17 +21,17 @@ class TodoRepositoryTest {
     @Autowired
     private TodoRepository todoRepository;
 
-    private Category persistCategory(String name) {
-        return entityManager.persistAndFlush(new Category(name, name + " description"));
+    private CategoryEntity persistCategory(String name) {
+        return entityManager.persistAndFlush(new CategoryEntity(name, name + " description"));
     }
 
     @Test
     void shouldSaveAndFindById() {
-        Category category = persistCategory("Work");
-        Todo todo = new Todo("My task", "Task description", category);
-        Todo saved = entityManager.persistAndFlush(todo);
+        CategoryEntity category = persistCategory("Work");
+        TodoEntity todo = new TodoEntity("My task", "Task description", category);
+        TodoEntity saved = entityManager.persistAndFlush(todo);
 
-        Optional<Todo> found = todoRepository.findById(saved.getId());
+        Optional<TodoEntity> found = todoRepository.findById(saved.getId());
 
         assertThat(found).isPresent();
         assertThat(found.get().getTitle()).isEqualTo("My task");
@@ -42,23 +42,23 @@ class TodoRepositoryTest {
 
     @Test
     void shouldSetCreatedAtOnPersist() {
-        Category category = persistCategory("Work");
-        Todo todo = new Todo("My task", null, category);
-        Todo saved = entityManager.persistAndFlush(todo);
+        CategoryEntity category = persistCategory("Work");
+        TodoEntity todo = new TodoEntity("My task", null, category);
+        TodoEntity saved = entityManager.persistAndFlush(todo);
 
         assertThat(saved.getCreatedAt()).isNotNull();
     }
 
     @Test
     void shouldFindByCompleted() {
-        Category category = persistCategory("Work");
-        Todo todo1 = new Todo("Done task", null, category);
+        CategoryEntity category = persistCategory("Work");
+        TodoEntity todo1 = new TodoEntity("Done task", null, category);
         todo1.setCompleted(true);
         entityManager.persistAndFlush(todo1);
-        entityManager.persistAndFlush(new Todo("Pending task", null, category));
+        entityManager.persistAndFlush(new TodoEntity("Pending task", null, category));
 
-        List<Todo> completed = todoRepository.findByCompletedOrderByCreatedAtDesc(true);
-        List<Todo> pending = todoRepository.findByCompletedOrderByCreatedAtDesc(false);
+        List<TodoEntity> completed = todoRepository.findByCompletedOrderByCreatedAtDesc(true);
+        List<TodoEntity> pending = todoRepository.findByCompletedOrderByCreatedAtDesc(false);
 
         assertThat(completed).hasSize(1);
         assertThat(completed.getFirst().getTitle()).isEqualTo("Done task");
@@ -68,12 +68,12 @@ class TodoRepositoryTest {
 
     @Test
     void shouldFindByCategoryId() {
-        Category work = persistCategory("Work");
-        Category personal = persistCategory("Personal");
-        entityManager.persistAndFlush(new Todo("Work task", null, work));
-        entityManager.persistAndFlush(new Todo("Personal task", null, personal));
+        CategoryEntity work = persistCategory("Work");
+        CategoryEntity personal = persistCategory("Personal");
+        entityManager.persistAndFlush(new TodoEntity("Work task", null, work));
+        entityManager.persistAndFlush(new TodoEntity("Personal task", null, personal));
 
-        List<Todo> workTodos = todoRepository.findByCategoryIdOrderByCreatedAtDesc(work.getId());
+        List<TodoEntity> workTodos = todoRepository.findByCategoryIdOrderByCreatedAtDesc(work.getId());
 
         assertThat(workTodos).hasSize(1);
         assertThat(workTodos.getFirst().getTitle()).isEqualTo("Work task");

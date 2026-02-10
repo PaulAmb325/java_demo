@@ -1,6 +1,6 @@
 package fr.meetcheck.java_demo.repository;
 
-import fr.meetcheck.java_demo.entity.Category;
+import fr.meetcheck.java_demo.entity.CategoryEntity;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
@@ -21,10 +21,10 @@ class CategoryRepositoryTest {
 
     @Test
     void shouldSaveAndFindById() {
-        Category category = new Category("Work", "Work tasks");
-        Category saved = entityManager.persistAndFlush(category);
+        CategoryEntity category = new CategoryEntity("Work", "Work tasks");
+        CategoryEntity saved = entityManager.persistAndFlush(category);
 
-        Optional<Category> found = categoryRepository.findById(saved.getId());
+        Optional<CategoryEntity> found = categoryRepository.findById(saved.getId());
 
         assertThat(found).isPresent();
         assertThat(found.get().getName()).isEqualTo("Work");
@@ -33,9 +33,9 @@ class CategoryRepositoryTest {
 
     @Test
     void shouldFindByName() {
-        entityManager.persistAndFlush(new Category("Personal", "Personal tasks"));
+        entityManager.persistAndFlush(new CategoryEntity("Personal", "Personal tasks"));
 
-        Optional<Category> found = categoryRepository.findByName("Personal");
+        Optional<CategoryEntity> found = categoryRepository.findByName("Personal");
 
         assertThat(found).isPresent();
         assertThat(found.get().getName()).isEqualTo("Personal");
@@ -43,14 +43,14 @@ class CategoryRepositoryTest {
 
     @Test
     void shouldReturnEmptyWhenNameNotFound() {
-        Optional<Category> found = categoryRepository.findByName("NonExistent");
+        Optional<CategoryEntity> found = categoryRepository.findByName("NonExistent");
 
         assertThat(found).isEmpty();
     }
 
     @Test
     void shouldCheckExistsByName() {
-        entityManager.persistAndFlush(new Category("Work", "Work tasks"));
+        entityManager.persistAndFlush(new CategoryEntity("Work", "Work tasks"));
 
         assertThat(categoryRepository.existsByName("Work")).isTrue();
         assertThat(categoryRepository.existsByName("NonExistent")).isFalse();

@@ -1,5 +1,6 @@
 package fr.meetcheck.java_demo.entity;
 
+import fr.meetcheck.java_demo.domain.Todo;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
@@ -16,7 +17,7 @@ import java.util.Objects;
 
 @Entity
 @Table(name = "todo")
-public class Todo {
+public class TodoEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -36,15 +37,27 @@ public class Todo {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "category_id", nullable = false)
-    private Category category;
+    private CategoryEntity category;
 
-    protected Todo() {
+    protected TodoEntity() {
     }
 
-    public Todo(String title, String description, Category category) {
+    public TodoEntity(String title, String description, CategoryEntity category) {
         this.title = title;
         this.description = description;
         this.category = category;
+    }
+
+    public Todo toDomain() {
+        return new Todo(id, title, description, completed, createdAt, category.toDomain());
+    }
+
+    public static TodoEntity fromDomain(Todo todo, CategoryEntity categoryEntity) {
+        TodoEntity entity = new TodoEntity(todo.title(), todo.description(), categoryEntity);
+        entity.id = todo.id();
+        entity.completed = todo.completed();
+        entity.createdAt = todo.createdAt();
+        return entity;
     }
 
     @PrePersist
@@ -84,18 +97,18 @@ public class Todo {
         return createdAt;
     }
 
-    public Category getCategory() {
+    public CategoryEntity getCategory() {
         return category;
     }
 
-    public void setCategory(Category category) {
+    public void setCategory(CategoryEntity category) {
         this.category = category;
     }
 
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
-        if (!(o instanceof Todo todo)) return false;
+        if (!(o instanceof TodoEntity todo)) return false;
         return id != null && Objects.equals(id, todo.id);
     }
 

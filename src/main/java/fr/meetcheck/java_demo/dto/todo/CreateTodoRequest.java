@@ -1,0 +1,23 @@
+package fr.meetcheck.java_demo.dto.todo;
+
+import fr.meetcheck.java_demo.domain.Category;
+import fr.meetcheck.java_demo.domain.Todo;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
+
+public record CreateTodoRequest(
+        @NotBlank(message = "Title is required")
+        @Size(max = 200, message = "Title must not exceed 200 characters")
+        String title,
+
+        @Size(max = 1000, message = "Description must not exceed 1000 characters")
+        String description,
+
+        @NotNull(message = "Category ID is required")
+        Long categoryId
+) {
+    public Todo toDomain(Category category) {
+        return new Todo(null, title, description, false, null, category);
+    }
+}

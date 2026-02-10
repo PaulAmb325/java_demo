@@ -1,5 +1,6 @@
 package fr.meetcheck.java_demo.entity;
 
+import fr.meetcheck.java_demo.domain.Category;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -11,7 +12,7 @@ import java.util.Objects;
 
 @Entity
 @Table(name = "category")
-public class Category {
+public class CategoryEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -23,12 +24,22 @@ public class Category {
     @Column(length = 500)
     private String description;
 
-    protected Category() {
+    protected CategoryEntity() {
     }
 
-    public Category(String name, String description) {
+    public CategoryEntity(String name, String description) {
         this.name = name;
         this.description = description;
+    }
+
+    public Category toDomain() {
+        return new Category(id, name, description);
+    }
+
+    public static CategoryEntity fromDomain(Category category) {
+        CategoryEntity entity = new CategoryEntity(category.name(), category.description());
+        entity.id = category.id();
+        return entity;
     }
 
     public Long getId() {
@@ -58,7 +69,7 @@ public class Category {
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
-        if (!(o instanceof Category category)) return false;
+        if (!(o instanceof CategoryEntity category)) return false;
         return id != null && Objects.equals(id, category.id);
     }
 
