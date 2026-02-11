@@ -1,6 +1,5 @@
 package fr.meetcheck.java_demo.api.dto.todo;
 
-import fr.meetcheck.java_demo.domain.model.Category;
 import fr.meetcheck.java_demo.domain.model.Todo;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -17,7 +16,7 @@ public record CreateTodoRequest(
         @NotNull(message = "Category ID is required")
         Long categoryId
 ) {
-    public Todo toDomain(Category category) {
-        return new Todo(null, title, description, false, null, category);
+    public Todo toDomain() {
+        return new Todo(null, title, description, false, null, null);
     }
 }
