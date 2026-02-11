@@ -1,4 +1,4 @@
-package fr.meetcheck.java_demo.domain;
+package fr.meetcheck.java_demo.domain.model;
 
 import java.time.LocalDateTime;
 

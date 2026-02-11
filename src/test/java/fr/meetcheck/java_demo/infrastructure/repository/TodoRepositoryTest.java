@@ -1,7 +1,7 @@
-package fr.meetcheck.java_demo.repository;
+package fr.meetcheck.java_demo.infrastructure.repository;
 
-import fr.meetcheck.java_demo.entity.CategoryEntity;
-import fr.meetcheck.java_demo.entity.TodoEntity;
+import fr.meetcheck.java_demo.infrastructure.entity.CategoryEntity;
+import fr.meetcheck.java_demo.infrastructure.entity.TodoEntity;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;

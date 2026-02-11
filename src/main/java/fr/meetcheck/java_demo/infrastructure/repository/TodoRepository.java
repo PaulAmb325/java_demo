@@ -1,6 +1,6 @@
-package fr.meetcheck.java_demo.repository;
+package fr.meetcheck.java_demo.infrastructure.repository;
 
-import fr.meetcheck.java_demo.entity.TodoEntity;
+import fr.meetcheck.java_demo.infrastructure.entity.TodoEntity;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;

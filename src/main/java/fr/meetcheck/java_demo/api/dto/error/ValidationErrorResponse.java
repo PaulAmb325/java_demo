@@ -1,4 +1,4 @@
-package fr.meetcheck.java_demo.dto.error;
+package fr.meetcheck.java_demo.api.dto.error;
 
 import java.time.LocalDateTime;
 import java.util.Map;

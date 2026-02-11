@@ -1,6 +1,6 @@
-package fr.meetcheck.java_demo.dto.category;
+package fr.meetcheck.java_demo.api.dto.category;
 
-import fr.meetcheck.java_demo.domain.Category;
+import fr.meetcheck.java_demo.domain.model.Category;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 

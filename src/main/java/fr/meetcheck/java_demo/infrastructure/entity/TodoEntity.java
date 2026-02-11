@@ -1,6 +1,6 @@
-package fr.meetcheck.java_demo.entity;
+package fr.meetcheck.java_demo.infrastructure.entity;
 
-import fr.meetcheck.java_demo.domain.Todo;
+import fr.meetcheck.java_demo.domain.model.Todo;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;

@@ -1,7 +1,7 @@
-package fr.meetcheck.java_demo.dto.todo;
+package fr.meetcheck.java_demo.api.dto.todo;
 
-import fr.meetcheck.java_demo.domain.Todo;
-import fr.meetcheck.java_demo.dto.category.CategoryResponse;
+import fr.meetcheck.java_demo.domain.model.Todo;
+import fr.meetcheck.java_demo.api.dto.category.CategoryResponse;
 
 import java.time.LocalDateTime;
 
